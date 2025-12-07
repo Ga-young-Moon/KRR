@@ -1,0 +1,53 @@
+---
+output: github_document
+---
+
+<!-- README.md is generated from README.Rmd. Please edit that file -->
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.path = "man/figures/README-",
+  out.width = "100%"
+)
+```
+
+# KRR
+
+<!-- badges: start -->
+<!-- badges: end -->
+
+The goal of KRR is to estimate a non-linear regression function by mapping the input features into a higher dimensional kernel space.
+
+## Installation
+
+You can install the development version of KRR like so:
+
+``` r
+# install.packages('devtools')
+devtools::install_github('Ga-young-Moon/KRR')
+```
+
+## Example
+
+This is a basic example which shows you how to solve a common problem:
+
+```{r example}
+library(KRR)
+
+set.seed(1)
+n = 150
+X = matrix(runif(n, -1, 1), ncol = 1)
+ftrue = function(x) sin(2*pi*x) + 0.5*cos(4*pi*x)
+y = ftrue(X[, 1]) + rnorm(n, sd = 0.1)
+plot(X, y)
+
+# Fitting KRR if rho = 10
+fit <- krr(X, y, rho = 10, lambda = 0.0001)
+
+n_new = 300
+X_new = matrix(seq(-1, 1, len = n_new), ncol = 1)
+
+predict.krr(fit, X_new)
+```

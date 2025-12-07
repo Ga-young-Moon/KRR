@@ -1,0 +1,17 @@
+Package: KRR
+Type: Package
+Title: Kernel Ridge Regression
+Version: 0.1.0
+Authors@R: c(
+    person(
+      "Ga young Moon",
+      email = "rkduddl881@gmail.com",
+      role = c("aut", "cre")
+    )
+  )
+Description: Fitting and Predicting a ridge regression based on Kernel function.
+License: GPL (>=3)
+Encoding: UTF-8
+LazyData: true
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.2

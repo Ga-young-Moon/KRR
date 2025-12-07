@@ -1,0 +1,8 @@
+"0","library(KRR)"
+"0",""
+"0","set.seed(1)"
+"0","n = 150"
+"0","X = matrix(runif(n, -1, 1), ncol = 1)"
+"0","ftrue = function(x) sin(2*pi*x) + 0.5*cos(4*pi*x)"
+"0","y = ftrue(X[, 1]) + rnorm(n, sd = 0.1)"
+"0","plot(X, y)"
